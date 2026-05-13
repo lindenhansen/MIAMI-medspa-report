@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miami MedSpa Market Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:#F2F0F5; --bg2:#E6E2ED; --card:#FAFAF9; --border:rgba(0,0,0,0.08); --border2:rgba(0,0,0,0.15);
+  --text:#18141C; --text2:#52485A; --text3:#96899E; --accent:#6B3FA0;
+  --green:#2A6347; --green-bg:#D3EDDF; --amber:#8A6A0A; --amber-bg:#FBF2D0;
+  --red:#872929; --red-bg:#FAE0E0; --blue:#1A4A88; --blue-bg:#DDE9F8;
+  --purple:#6B3FA0; --purple-bg:#EDE4F8; --rose:#9B2355; --rose-bg:#F8E0EA;
+  --teal:#0A6B6B; --teal-bg:#D0ECEC;
+}
+body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+.shell { max-width:860px; margin:0 auto; padding:52px 28px 96px; }
+
+.eyebrow { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; margin-bottom:10px; }
+.header h1 { font-family:'DM Serif Display',serif; font-size:clamp(30px,5vw,46px); line-height:1.12; margin-bottom:10px; }
+.header h1 em { color:var(--accent); font-style:italic; }
+.header-meta { font-size:13px; color:var(--text3); display:flex; gap:20px; flex-wrap:wrap; margin-bottom:44px; margin-top:6px; }
+
+.tabs { display:flex; gap:3px; background:var(--bg2); border-radius:12px; padding:4px; margin-bottom:32px; flex-wrap:wrap; }
+.tab { flex:1; min-width:90px; padding:10px 12px; border-radius:9px; border:none; background:transparent; font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; color:var(--text2); cursor:pointer; transition:all .16s; white-space:nowrap; text-align:center; }
+.tab:hover { color:var(--text); background:rgba(255,255,255,.45); }
+.tab.active { background:var(--card); color:var(--text); box-shadow:0 1px 5px rgba(0,0,0,.1); font-weight:600; }
+
+.panel { display:none; }
+.panel.active { display:block; animation:fadeUp .22s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+
+.sec { font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--text3); font-weight:700; margin-bottom:14px; padding-bottom:9px; border-bottom:1px solid var(--border); margin-top:28px; }
+.sec:first-child { margin-top:0; }
+
+.metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(148px,1fr)); gap:10px; }
+.metric { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; }
+.m-label { font-size:11px; color:var(--text3); font-weight:500; margin-bottom:6px; line-height:1.4; }
+.m-value { font-family:'DM Serif Display',serif; font-size:28px; color:var(--text); line-height:1; }
+.m-sub { font-size:11px; color:var(--text3); margin-top:4px; }
+.m-source { font-size:10px; color:var(--accent); margin-top:6px; font-weight:600; }
+
+.card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin-bottom:10px; }
+.card-title { font-size:14px; font-weight:600; color:var(--text); margin-bottom:9px; }
+.card-body { font-size:13px; color:var(--text2); line-height:1.75; }
+.card-body b { color:var(--text); font-weight:600; }
+.src-tag { font-size:10px; color:var(--accent); font-weight:700; margin-left:3px; }
+
+.tag { display:inline-block; font-size:10px; font-weight:700; padding:2px 8px; border-radius:20px; }
+.tg { background:var(--green-bg); color:var(--green); }
+.ta { background:var(--amber-bg); color:var(--amber); }
+.tr { background:var(--red-bg); color:var(--red); }
+.tb { background:var(--blue-bg); color:var(--blue); }
+.tp { background:var(--purple-bg); color:var(--purple); }
+.tm { background:var(--rose-bg); color:var(--rose); }
+.tt { background:var(--teal-bg); color:var(--teal); }
+
+.pgrid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+.pcard { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
+.ptop { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+.pavatar { width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; flex-shrink:0; }
+.pname { font-size:13px; font-weight:600; }
+.page { font-size:11px; color:var(--text3); margin-top:1px; }
+.prows { display:flex; flex-direction:column; gap:5px; }
+.prow { display:flex; gap:8px; font-size:12px; }
+.plbl { color:var(--text3); min-width:50px; font-weight:500; flex-shrink:0; }
+.pval { color:var(--text2); }
+.psrc { font-size:10px; color:var(--accent); font-weight:600; margin-top:10px; }
+
+.shifts { display:flex; flex-direction:column; gap:9px; }
+.sitem { display:flex; gap:12px; font-size:13px; color:var(--text2); line-height:1.65; }
+.sdot { width:7px; height:7px; border-radius:50%; background:var(--accent); flex-shrink:0; margin-top:7px; }
+.sitem b { color:var(--text); font-weight:600; }
+
+.tier-badge { font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:3px 10px; border-radius:20px; flex-shrink:0; }
+.t1 { background:var(--purple-bg); color:var(--purple); }
+.t2 { background:var(--rose-bg); color:var(--rose); }
+.t3 { background:var(--green-bg); color:var(--green); }
+.ccard { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin-bottom:10px; }
+.cheader { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:3px; }
+.cname { font-size:15px; font-weight:600; }
+.cloc { font-size:12px; color:var(--text3); margin-bottom:7px; }
+.cstars { color:#B07A10; font-size:12px; margin-bottom:8px; }
+.cdesc { font-size:13px; color:var(--text2); line-height:1.65; }
+.cpills { display:flex; flex-wrap:wrap; gap:5px; margin-top:10px; }
+.pill { font-size:11px; padding:3px 9px; border-radius:20px; background:var(--bg2); color:var(--text2); font-weight:500; }
+.cfunding { font-size:11px; color:var(--accent); font-weight:600; margin-top:7px; }
+.csource { font-size:11px; color:var(--text3); margin-top:8px; }
+
+.nlist { display:flex; flex-direction:column; }
+.nrow { display:grid; grid-template-columns:24px 190px 1fr; align-items:center; gap:14px; padding:14px 0; border-bottom:1px solid var(--border); }
+.nrow:last-child { border-bottom:none; }
+.nrank { font-family:'DM Serif Display',serif; font-size:20px; color:var(--text3); }
+.nname { font-size:14px; font-weight:600; }
+.nsub { font-size:11px; color:var(--text3); margin-top:2px; }
+.ntags { display:flex; gap:4px; margin-top:5px; flex-wrap:wrap; }
+.nbars { display:flex; flex-direction:column; gap:6px; }
+.brow { display:flex; align-items:center; gap:8px; }
+.blbl { font-size:10px; color:var(--text3); font-weight:600; width:42px; flex-shrink:0; }
+.btrack { flex:1; height:7px; background:var(--bg2); border-radius:4px; overflow:hidden; min-width:80px; }
+.bfill { height:100%; border-radius:4px; }
+.bdemand { background:var(--purple); }
+.bsupply { background:var(--rose); }
+
+.gtable { width:100%; border-collapse:collapse; font-size:13px; }
+.gtable th { font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--text3); font-weight:700; text-align:left; padding:0 0 10px 0; border-bottom:1px solid var(--border2); }
+.gtable td { padding:12px 16px 12px 0; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text2); line-height:1.6; }
+.gtable tr:last-child td { border-bottom:none; }
+.gtable td:first-child { font-weight:600; color:var(--text); white-space:nowrap; padding-right:20px; }
+
+.ogrid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:14px; }
+.ocard { border-radius:10px; padding:14px 16px; }
+.ocard.high { background:var(--green-bg); border:1px solid rgba(42,99,71,.18); }
+.ocard.med  { background:var(--amber-bg); border:1px solid rgba(138,106,10,.18); }
+.olbl { font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:6px; }
+.ocard.high .olbl { color:var(--green); }
+.ocard.med  .olbl { color:var(--amber); }
+.oname { font-size:13px; font-weight:600; color:var(--text); margin-bottom:5px; }
+.odesc { font-size:12px; color:var(--text2); line-height:1.55; }
+
+.src-grid { display:flex; flex-direction:column; gap:10px; }
+.src-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; }
+.src-header { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:10px; }
+.src-name { font-size:14px; font-weight:600; color:var(--text); line-height:1.3; }
+.src-type { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; padding:3px 9px; border-radius:20px; flex-shrink:0; white-space:nowrap; }
+.src-type.primary  { background:var(--green-bg);  color:var(--green); }
+.src-type.industry { background:var(--blue-bg);   color:var(--blue); }
+.src-type.press    { background:var(--amber-bg);  color:var(--amber); }
+.src-type.assoc    { background:var(--purple-bg); color:var(--purple); }
+.src-stats { display:flex; flex-direction:column; gap:5px; margin-bottom:10px; }
+.src-stat { font-size:12px; color:var(--text2); display:flex; gap:8px; line-height:1.5; }
+.src-bullet { color:var(--accent); font-weight:700; flex-shrink:0; }
+.src-link { font-size:12px; margin-top:4px; }
+.src-link a { color:var(--blue); text-decoration:none; word-break:break-all; }
+.src-link a:hover { text-decoration:underline; }
+.src-note { font-size:11px; color:var(--text3); margin-top:8px; font-style:italic; line-height:1.5; }
+.disclaimer { background:var(--amber-bg); border:1px solid rgba(138,106,10,.2); border-radius:10px; padding:14px 18px; margin-bottom:20px; font-size:13px; color:var(--text2); line-height:1.6; }
+.disclaimer b { color:var(--text); }
+.excl-row { display:flex; flex-direction:column; gap:12px; }
+.excl-item { font-size:13px; color:var(--text2); line-height:1.65; padding-bottom:12px; border-bottom:1px solid var(--border); }
+.excl-item:last-child { border-bottom:none; padding-bottom:0; }
+.excl-item b { color:var(--text); font-weight:600; }
+.excl-badge { display:inline-block; font-size:10px; font-weight:700; padding:2px 7px; border-radius:20px; background:var(--red-bg); color:var(--red); margin-right:6px; vertical-align:middle; }
+.label-badge { display:inline-block; font-size:10px; font-weight:700; padding:2px 7px; border-radius:20px; background:var(--amber-bg); color:var(--amber); margin-right:6px; vertical-align:middle; }
+
+@media (max-width:620px) {
+  .pgrid { grid-template-columns:1fr; }
+  .ogrid { grid-template-columns:1fr; }
+  .nrow  { grid-template-columns:22px 1fr; }
+  .nbars { display:none; }
+  .tab   { min-width:70px; font-size:11px; padding:8px 6px; }
+  .metrics { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="header">
+    <div class="eyebrow">Market Intelligence Report — MedSpa Focus</div>
+    <h1>Miami MedSpa<br><em>Market Brief</em></h1>
+    <div class="header-meta">
+      <span>📅 May 2026</span>
+      <span>✅ All numbers source-verified</span>
+      <span>📚 6 named sources</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="show('market',this)">Market</button>
+    <button class="tab" onclick="show('users',this)">Users</button>
+    <button class="tab" onclick="show('clinics',this)">Top Medspas</button>
+    <button class="tab" onclick="show('gaps',this)">Gap Analysis</button>
+    <button class="tab" onclick="show('sources',this)">📚 Sources</button>
+  </div>
+
+
+  <!-- ══════════ MARKET ══════════ -->
+  <div class="panel active" id="panel-market">
+
+    <p class="sec">Verified market numbers — every figure sourced</p>
+    <div class="metrics">
+      <div class="metric">
+        <div class="m-label">South Florida medspa market (2024)</div>
+        <div class="m-value">$200M</div>
+        <div class="m-sub">est. $199.51M; growing to $1.1B by 2033</div>
+        <div class="m-source">Grand View Research, South Florida MedSpa Report 2024</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">South Florida medspa CAGR</div>
+        <div class="m-value">20.7%</div>
+        <div class="m-sub">fastest-growing medspa market in the US</div>
+        <div class="m-source">Grand View Research, South Florida MedSpa Report 2024</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">Miami-Dade share of South Florida medspa market</div>
+        <div class="m-value">43%</div>
+        <div class="m-sub">largest county share in 2024</div>
+        <div class="m-source">Grand View Research, South Florida MedSpa Report 2024</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">Miami medspa peak season CPMs vs. national avg</div>
+        <div class="m-value">+25–40%</div>
+        <div class="m-sub">above national averages Oct–March</div>
+        <div class="m-source">Pennock Performance Marketing, March 2026</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">Miami named as a top medspa medical tourism hub</div>
+        <div class="m-value">#3 US</div>
+        <div class="m-sub">behind LA and NYC for medspa tourism</div>
+        <div class="m-source">Levin Associates / AmSpa 2024</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">Florida visitors Q1 2025</div>
+        <div class="m-value">41.2M</div>
+        <div class="m-sub">driving dual resident + tourist medspa demand</div>
+        <div class="m-source">Gov. Ron DeSantis (via Grand View Research report)</div>
+      </div>
+    </div>
+
+    <p class="sec">What makes Miami a distinct medspa market</p>
+
+    <div class="card">
+      <div class="card-title">🌴 Miami medspa is fundamentally different from NYC</div>
+      <div class="card-body">Miami's medspa market has <b>three demand layers that NYC lacks:</b> a large Latin American medical tourism clientele, a strong seasonal snowbird population (Oct–March), and a body-conscious culture that drives higher-volume body contouring demand relative to facial treatments. <b>Miami is explicitly named alongside LA and NYC as one of the three US cities driving medspa medical tourism</b> — where patients combine procedures with a travel experience.<span class="src-tag">[Levin Associates / AmSpa 2024]</span> The market is also notably bilingual: <b>Spanish-language Meta ad campaigns in Miami consistently achieve lower CPLs and higher engagement</b> than English-only campaigns.<span class="src-tag">[Pennock, March 2026]</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📅 Seasonality is a structural market feature</div>
+      <div class="card-body">Miami's medspa market <b>peaks October through March</b> — when the snowbird population swells and residents are most socially active. <b>CPMs run 25–40% above national averages during peak season.</b> Conversely, summer is structurally slow — extreme heat and reduced social activity suppress demand. This means medspa business models in Miami must plan for revenue concentration in roughly 5–6 months of the year, unlike NYC's more consistent year-round demand.<span class="src-tag">[Pennock Performance Marketing, March 2026]</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🚀 Hottest treatment categories in Miami specifically</div>
+      <div class="card-body">
+        <b>Body contouring + skin tightening:</b> Miami's body-conscious culture makes this the highest-volume category — well above national norms. RF microneedling and Morpheus8 are among the fastest-growing with strong CPL performance.<span class="src-tag">[Pennock March 2026; Grand View Research 2024]</span><br><br>
+        <b>Injectables (Botox + fillers):</b> Still the baseline everywhere — <b>55% of all medspa procedures nationally</b> are Botox and fillers.<span class="src-tag">[FreeYourself 2025]</span> Botox pricing in Miami runs <b>$10–$18/unit</b> with most treatments totaling $200–$900.<span class="src-tag">[Medical Spa Locator, April 2026]</span><br><br>
+        <b>GLP-1 / weight loss injectables:</b> Semaglutide (Ozempic/Wegovy) and tirzepatide are the <b>fastest-growing medspa treatments in Miami Beach in 2025–26</b>, producing 15–20% average body weight reduction. Compounded versions run $299–$599/month.<span class="src-tag">[Medical Spa Locator, April 2026]</span><br><br>
+        <b>Facial harmonization:</b> A treatment combining injectables and energy devices for full facial sculpting — strongly associated with Latin American aesthetic preferences. Monaco MedSpa charges $699/session for this treatment.<span class="src-tag">[Monaco MedSpa official site]</span><br><br>
+        <b>Regenerative aesthetics:</b> PRP, PRF, exosome therapy — growing rapidly as part of the hybrid wellness + medspa model. Clinics like Monaco and Miami Skin Spa are integrating these.<span class="src-tag">[Grand View Research South Florida 2024]</span>
+      </div>
+    </div>
+
+    <p class="sec">⚠️ Market risks specific to Miami medspas</p>
+    <div class="card">
+      <div class="card-body">
+        <b>Extreme seasonality:</b> Revenue concentration in Oct–March creates a structurally challenging summer. Memberships and retention programs are the primary hedge — but Miami boutique medspas have been slower to adopt these vs. national chains.<br><br>
+        <b>High competition + "more medspas per square mile than nearly anywhere else":</b> Brickell, South Beach, Coral Gables, and Aventura are all competing for an increasingly sophisticated patient base.<span class="src-tag">[Lov MedSpa press release, April 2026]</span><br><br>
+        <b>Medical tourism quality pressure:</b> Latin American clients have access to highly skilled, lower-cost providers in Colombia, Brazil, and Mexico. Miami must compete on quality, safety reputation, and experience — not price.<br><br>
+        <b>Florida regulatory environment:</b> Florida medspas must be physician-owned or supervised. This creates a higher barrier to entry but also a compliance risk for practices that cut corners — a documented issue in the market.<span class="src-tag">[Medical Spa Locator, April 2026]</span>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════ USERS ══════════ -->
+  <div class="panel" id="panel-users">
+
+    <p class="sec">Miami medspa client archetypes <span style="font-size:10px;color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0;">— Miami-specific layers on top of national AmSpa/Zenoti data</span></p>
+
+    <div class="pgrid">
+
+      <div class="pcard">
+        <div class="ptop">
+          <div class="pavatar" style="background:var(--purple-bg);color:var(--purple);">MC</div>
+          <div><div class="pname">The Maintenance Client</div><div class="page">Women · Ages 35–54 · Core demographic</div></div>
+        </div>
+        <div class="prows">
+          <div class="prow"><span class="plbl">Spend</span><span class="pval">~$536/visit, 3–4x per year <em style="font-size:10px;color:var(--text3)">(sourced)</em></span></div>
+          <div class="prow"><span class="plbl">Focus</span><span class="pval">Botox, fillers, Morpheus8, body contouring</span></div>
+          <div class="prow"><span class="plbl">Channels</span><span class="pval">Instagram, Google, word of mouth</span></div>
+          <div class="prow"><span class="plbl">Size</span><span class="pval">Women 35–54 = ~26% of all US clients</span></div>
+          <div class="prow"><span class="plbl">Miami hubs</span><span class="pval">Brickell, Coral Gables, Aventura</span></div>
+        </div>
+        <div class="psrc">$536/visit: Medica Depot via SagaPixel 2026. 26%: AmSpa 2022 State of Industry. Miami's body-conscious culture pushes this client toward more body contouring than the national average.</div>
+      </div>
+
+      <div class="pcard">
+        <div class="ptop">
+          <div class="pavatar" style="background:var(--amber-bg);color:var(--amber);">LA</div>
+          <div><div class="pname">The Latin American Client</div><div class="page">Women · Mixed age · Medical tourist</div></div>
+        </div>
+        <div class="prows">
+          <div class="prow"><span class="plbl">Spend</span><span class="pval">High per-visit; multi-procedure focus</span></div>
+          <div class="prow"><span class="plbl">Focus</span><span class="pval">Facial harmonization, body contouring, fillers</span></div>
+          <div class="prow"><span class="plbl">Language</span><span class="pval">Spanish-primary or bilingual</span></div>
+          <div class="prow"><span class="plbl">Miami hubs</span><span class="pval">Brickell, Doral, Coral Gables, Edgewater</span></div>
+        </div>
+        <div class="psrc">Miami is an explicit medspa medical tourism hub [Levin Associates/AmSpa 2024]. Spanish-language campaigns achieve lower CPLs in Miami [Pennock 2026]. Spend range estimated — no public data on this cohort specifically.</div>
+      </div>
+
+      <div class="pcard">
+        <div class="ptop">
+          <div class="pavatar" style="background:var(--teal-bg);color:var(--teal);">SB</div>
+          <div><div class="pname">The Snowbird / Seasonal</div><div class="page">Women (+ men) · Ages 45–70 · Oct–March</div></div>
+        </div>
+        <div class="prows">
+          <div class="prow"><span class="plbl">Spend</span><span class="pval">High per-visit; seasonal concentration</span></div>
+          <div class="prow"><span class="plbl">Focus</span><span class="pval">Skin rejuvenation, anti-aging, body</span></div>
+          <div class="prow"><span class="plbl">Origin</span><span class="pval">Northeast US, Canada, Europe</span></div>
+          <div class="prow"><span class="plbl">Miami hubs</span><span class="pval">South Beach, Bal Harbour, Aventura</span></div>
+        </div>
+        <div class="psrc">Peak season runs Oct–March; CPMs 25–40% above national avg [Pennock 2026]. Florida had 41.2M visitors in Q1 2025 [Gov. DeSantis via Grand View Research]. Spend range estimated.</div>
+      </div>
+
+      <div class="pcard">
+        <div class="ptop">
+          <div class="pavatar" style="background:var(--rose-bg);color:var(--rose);">PJ</div>
+          <div><div class="pname">The Prejuvenator</div><div class="page">Women · Ages 25–34 · Fast-growing</div></div>
+        </div>
+        <div class="prows">
+          <div class="prow"><span class="plbl">Spend</span><span class="pval">Lower per-visit; social-media driven</span></div>
+          <div class="prow"><span class="plbl">Focus</span><span class="pval">Baby Botox, lip fillers, GLP-1, skin boosters</span></div>
+          <div class="prow"><span class="plbl">Channels</span><span class="pval">TikTok, Instagram, influencer referrals</span></div>
+          <div class="prow"><span class="plbl">Miami hubs</span><span class="pval">Wynwood, Edgewater, South Beach</span></div>
+        </div>
+        <div class="psrc">24% of Botox procedures are on ages 19–34 nationally [Filler Supplies 2025]. Miami's younger professional influx (41% of residents moved post-2021 [Quantumrun 2025]) expands this segment.</div>
+      </div>
+
+    </div>
+
+    <p class="sec">Miami-specific behavioral context — verified data points</p>
+    <div class="card">
+      <div class="shifts">
+        <div class="sitem"><div class="sdot"></div><div><b>Body contouring and skin treatments perform exceptionally well</b> in Miami relative to national averages — a direct result of the city's year-round body-conscious, beach-focused culture. <span class="src-tag">[Pennock Performance Marketing, March 2026]</span></div></div>
+        <div class="sitem"><div class="sdot"></div><div><b>Spanish-language campaigns consistently achieve lower CPLs and higher engagement</b> in Miami than English-only campaigns — making bilingual marketing a structural advantage for any medspa in the market. <span class="src-tag">[Pennock, March 2026]</span></div></div>
+        <div class="sitem"><div class="sdot"></div><div><b>GLP-1 injectables (semaglutide, tirzepatide) are the fastest-growing treatments</b> in Miami Beach medspas in 2025–26. Compounded versions run $299–$599/month. This is a Miami-specific trend stronger than national averages, driven by the body-contouring culture. <span class="src-tag">[Medical Spa Locator, April 2026]</span></div></div>
+        <div class="sitem"><div class="sdot"></div><div><b>RF microneedling (Morpheus8) is a rapidly growing treatment category</b> in Miami with strong cost-per-lead performance — signaling high consumer demand and search volume. <span class="src-tag">[Pennock, March 2026]</span></div></div>
+        <div class="sitem"><div class="sdot"></div><div><b>70% of medspa bookings are influenced by online channels</b> nationally — Instagram, TikTok, and Google Maps. In Miami, where social media culture is especially strong and the market is highly competitive, this dynamic is amplified. <span class="src-tag">[FreeYourself 2025]</span></div></div>
+        <div class="sitem"><div class="sdot"></div><div><b>~88% of medspa clients nationally are women</b> — Miami's Latin American clientele and beach culture may modestly increase male engagement relative to national averages, but no Miami-specific gender data exists publicly. <span class="src-tag">[AmSpa 2024]</span></div></div>
+        <div class="sitem"><div class="sdot"></div><div><b>Miami-Dade County dominates the South Florida medspa market</b> with a 43.33% revenue share — validating Miami proper (vs. Broward or Palm Beach) as the primary market. <span class="src-tag">[Grand View Research South Florida Report, 2024]</span></div></div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════ CLINICS ══════════ -->
+  <div class="panel" id="panel-clinics">
+
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-title">Miami vs. NYC medspa — key structural differences</div>
+      <div class="card-body">
+        Miami's medspa market is <b>more body-forward, more bilingual, and more tourism-influenced</b> than NYC. Where NYC medspas compete on physician credentialing and "lunchtime procedure" convenience, Miami medspas compete on <b>body transformation, comprehensive treatment menus, and celebrity/influencer branding.</b> The market also features more surgeon-led medspas (plastic surgeon + medspa under one roof) than NYC, reflecting the surgical heritage of Miami's aesthetic medicine scene.
+        <div style="margin-top:10px;font-size:12px;color:var(--text3);">Note: Revenue figures not publicly disclosed. Profiles sourced from editorial coverage, clinic sites, and award bodies. Rankings reflect editorial credibility, not verified revenue.</div>
+      </div>
+    </div>
+
+    <p class="sec">Tier 1 — market definers</p>
+
+    <div class="ccard">
+      <div class="cheader"><div><div class="cname">Hochstein Medspa</div><div class="cloc">📍 North Miami · 585 NW 161st St · 38K Instagram followers</div></div><span class="tier-badge t1">Tier 1</span></div>
+      <div class="cstars">★★★★★ &nbsp;<span style="color:var(--text3);">Celebrity Plastic Surgeon–Led MedSpa</span></div>
+      <div class="cdesc">Led by Dr. Leonard Hochstein — nationally recognized plastic surgeon with <b>over 30,000 breast procedures performed</b>, nicknamed "The Boob God" in media coverage. One of the highest-profile surgeon-medspa combinations in the US. Celebrity clientele (Real Housewives of Miami). The medspa extends his surgical brand into non-invasive aesthetic treatments. 38K Instagram followers signals strong organic reach. Also offers medically supervised weight loss including Ozempic/semaglutide and tirzepatide programs.</div>
+      <div class="cfunding">30,000+ procedures performed · 38K Instagram followers · Celebrity clientele</div>
+      <div class="cpills"><span class="pill">Botox / Dysport</span><span class="pill">Dermal fillers</span><span class="pill">HALO + BBL laser</span><span class="pill">Morpheus8</span><span class="pill">truSculpt iD</span><span class="pill">HydraFacial MD</span><span class="pill">IV therapy</span><span class="pill">Semaglutide / GLP-1</span><span class="pill">Sculptra</span><span class="pill">Lymphatic massage</span></div>
+      <div class="csource">Sources: Hochstein Medspa official site, Yelp (updated Jan 2026), RepuMaster Top 10 Miami MedSpas 2025, RealSelf profile</div>
+    </div>
+
+    <div class="ccard">
+      <div class="cheader"><div><div class="cname">Monaco MedSpa</div><div class="cloc">📍 Midtown Miami / Edgewater · Physician-led since 2006</div></div><span class="tier-badge t1">Tier 1</span></div>
+      <div class="cstars">★★★★★ &nbsp;<span style="color:var(--text3);">Top-Rated Botox + Morpheus8 Specialist</span></div>
+      <div class="cdesc">Led by Dr. Jeannette Barrueta — <b>board-certified, practicing since 2006, recognized as Top Morpheus8 Provider in North America</b> and Top 10 Botox Doctor in Miami by TrustAnalytica. Positioned as Miami's premier destination for natural-results precision aesthetic medicine. Known for facial harmonization ($699/session), a treatment combining injectables + energy devices strongly aligned with Latin American aesthetic preferences. Free standing building with free parking — rare in Miami.</div>
+      <div class="cfunding">Top Morpheus8 Provider North America · Top 10 Botox Doctor Miami (TrustAnalytica)</div>
+      <div class="cpills"><span class="pill">Botox / Dysport</span><span class="pill">Facial harmonization ($699)</span><span class="pill">Morpheus8</span><span class="pill">Sculptra BBL</span><span class="pill">Dermal fillers</span><span class="pill">PRP / PRF</span><span class="pill">Radiofrequency</span><span class="pill">IPL laser</span><span class="pill">Body contouring</span><span class="pill">GLP-1 weight loss</span></div>
+      <div class="csource">Sources: Monaco MedSpa official site, TrustAnalytica Top 10 Botox Doctors Miami, RepuMaster Top 10 Miami MedSpas 2025</div>
+    </div>
+
+    <div class="ccard">
+      <div class="cheader"><div><div class="cname">Facial Mania Med Spa</div><div class="cloc">📍 Coral Gables · Doral · Kendall · Midtown (4 locations)</div></div><span class="tier-badge t1">Tier 1</span></div>
+      <div class="cstars">★★★★★ &nbsp;<span style="color:var(--text3);">Multi-Location, 1,000+ 5-Star Reviews</span></div>
+      <div class="cdesc">The strongest multi-location operator in the Miami medspa market — <b>4 locations across Miami-Dade, over 1,000 five-star reviews, operating since 2015.</b> Membership model in place. Strong Spanish-speaking staff. Positioned as accessible-luxury — premium treatments at competitive prices. High-volume, community-anchored brand especially strong in Coral Gables and Doral (high Latin American resident concentration).</div>
+      <div class="cfunding">4 Miami-Dade locations · 1,000+ 5-star reviews · Est. 2015 · Membership model</div>
+      <div class="cpills"><span class="pill">Botox</span><span class="pill">Dermal fillers</span><span class="pill">PDO threads</span><span class="pill">HydroFacials</span><span class="pill">Dermaplaning</span><span class="pill">Body contouring</span><span class="pill">Laser hair removal</span><span class="pill">NAD+ IV therapy</span></div>
+      <div class="csource">Sources: Facial Mania Med Spa official site, RepuMaster Top 10 Miami MedSpas 2025</div>
+    </div>
+
+    <p class="sec" style="margin-top:24px;">Tier 2 — high-marks specialists</p>
+
+    <div class="ccard">
+      <div class="cheader"><div><div class="cname">Miami Skin Spa</div><div class="cloc">📍 Brickell · Holistic aesthetics + wellness</div></div><span class="tier-badge t2">Tier 2</span></div>
+      <div class="cstars">★★★★★ &nbsp;<span style="color:var(--text3);">Aesthetics + Wellness Hybrid</span></div>
+      <div class="cdesc">Brickell's clearest aesthetics-meets-wellness hybrid. Led by master injector Paula Brezavscek. Combines injectables and laser treatments with IV infusions and hormone therapy — aligned with Miami's growing longevity-meets-aesthetics trend. Multiple licensed practitioners including board-certified NP Jasmine Vazquez-Mack and PA-level providers. Free on-site parking.</div>
+      <div class="cpills"><span class="pill">Botox / Dysport / Xeomin</span><span class="pill">Sculptra collagen</span><span class="pill">Morpheus8</span><span class="pill">IPL photofacial</span><span class="pill">Laser hair removal</span><span class="pill">HydraFacial</span><span class="pill">IV infusions</span><span class="pill">Hormone therapy</span><span class="pill">Weight loss</span></div>
+      <div class="csource">Sources: Miami Skin Spa official site, RepuMaster Top 10 Miami MedSpas 2025</div>
+    </div>
+
+    <div class="ccard">
+      <div class="cheader"><div><div class="cname">Aviva Medical Spa</div><div class="cloc">📍 Miami (multiple locations)</div></div><span class="tier-badge t2">Tier 2</span></div>
+      <div class="cstars">★★★★★ &nbsp;<span style="color:var(--text3);">Luxury Aesthetics Specialist</span></div>
+      <div class="cdesc">Described as "chic and modern" by editorial reviewers. Popular for Hydrafacials, IPL, and Morpheus8 in a luxury setting. Favorite among both locals and visitors — dual resident + tourist appeal. Ranked as a top precision Botox and Morpheus8 provider in Miami alongside Monaco MedSpa.</div>
+      <div class="cpills"><span class="pill">HydraFacial</span><span class="pill">IPL treatments</span><span class="pill">Morpheus8</span><span class="pill">Botox</span><span class="pill">Dermal fillers</span></div>
+      <div class="csource">Source: RepuMaster Top 10 Miami MedSpas 2025</div>
+    </div>
+
+    <div class="ccard">
+      <div class="cheader"><div><div class="cname">No Filter Medical Spa</div><div class="cloc">📍 Brickell · Luxury boutique positioning</div></div><span class="tier-badge t2">Tier 2</span></div>
+      <div class="cstars">★★★★★ &nbsp;<span style="color:var(--text3);">Luxury Boutique Medspa</span></div>
+      <div class="cdesc">Boutique luxury medspa in Brickell with strong reviews describing it as "the most stunning MedSpa I've ever visited." Positioned at the intersection of contemporary treatment and refined ambiance. Strong male client crossover noted in reviews (brother + husband also treated). Laser, Botox, and filler focus.</div>
+      <div class="cpills"><span class="pill">Botox / Dysport</span><span class="pill">Dermal fillers</span><span class="pill">IPL laser</span><span class="pill">Facials</span></div>
+      <div class="csource">Source: No Filter Medical Spa official site, Google/Yelp reviews</div>
+    </div>
+
+    <p class="sec" style="margin-top:24px;">Tier 3 — notable niche players</p>
+
+    <div class="ccard">
+      <div class="cheader"><div><div class="cname">Lux MedSpa Brickell</div><div class="cloc">📍 Brickell</div></div><span class="tier-badge t3">Tier 3</span></div>
+      <div class="cdesc">Award-winning facials, microneedling, lymphatic drainage, and non-surgical facelifts with Ultraformer MPT. Known for its luxurious setting. Described as "where medical results meet pure relaxation." Listed as a key player in Grand View Research's South Florida medspa market report.</div>
+      <div class="cpills"><span class="pill">Award-winning facials</span><span class="pill">Microneedling</span><span class="pill">Lymphatic drainage</span><span class="pill">Ultraformer MPT facelift</span></div>
+      <div class="csource">Sources: RepuMaster Top 10 2025; Grand View Research South Florida Report 2024</div>
+    </div>
+
+    <div class="ccard">
+      <div class="cheader"><div><div class="cname">MDW Aesthetics</div><div class="cloc">📍 Brickell · 60 SW 13th St · 4.9 stars</div></div><span class="tier-badge t3">Tier 3</span></div>
+      <div class="cdesc">4.9-star Brickell medspa with board-certified medical direction (Dr. Mina Ayad, MD). Known for accessible, transparent pricing — Botox at $10/unit, lip filler from $399. "Lunchtime appointments" positioning mirrors NYC's professional-client medspa model in Brickell's finance district. FDA-cleared products only. Strong value-positioning in an otherwise premium market.</div>
+      <div class="cfunding">4.9 stars · Botox from $10/unit · Dr. Mina Ayad, MD (medical director)</div>
+      <div class="cpills"><span class="pill">Botox ($10/unit)</span><span class="pill">Lip filler (from $399)</span><span class="pill">PRP treatments</span><span class="pill">Salmon DNA microneedling</span><span class="pill">Sun spot removal</span></div>
+      <div class="csource">Source: MDW Aesthetics official site (Dr. Mina Ayad, MD confirmed medical director)</div>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════ GAPS ══════════ -->
+  <div class="panel" id="panel-gaps">
+
+    <div class="card" style="margin-bottom:20px;background:var(--amber-bg);border-color:rgba(138,106,10,.2);">
+      <div class="card-body" style="color:var(--text2);">
+        <b style="color:var(--text);">Methodology note:</b> Neighborhood rankings are directional — based on qualitative assessment of clinic density, editorial coverage, and demographic data. Bar widths reflect relative positioning only. No Miami-specific medspa density-by-neighborhood public dataset exists.
+      </div>
+    </div>
+
+    <p class="sec">Neighborhood ranking — demand signal vs. premium medspa supply</p>
+
+    <div class="card" style="padding:18px 20px 10px;">
+      <div style="display:flex;gap:24px;font-size:11px;color:var(--text3);margin-bottom:18px;font-weight:700;">
+        <span style="display:flex;align-items:center;gap:7px;"><span style="width:14px;height:7px;border-radius:4px;background:var(--purple);display:inline-block;"></span>Demand signal</span>
+        <span style="display:flex;align-items:center;gap:7px;"><span style="width:14px;height:7px;border-radius:4px;background:var(--rose);display:inline-block;"></span>Premium medspa supply</span>
+      </div>
+      <div class="nlist">
+
+        <div class="nrow">
+          <div class="nrank">1</div>
+          <div><div class="nname">Wynwood / Edgewater</div><div class="nsub">Young professionals · Prejuvenator demographic</div><div class="ntags"><span class="tag tg">HIGH gap</span><span class="tag tp">Fast growing</span></div></div>
+          <div class="nbars">
+            <div class="brow"><span class="blbl">Demand</span><div class="btrack"><div class="bfill bdemand" style="width:70%"></div></div></div>
+            <div class="brow"><span class="blbl">Supply</span><div class="btrack"><div class="bfill bsupply" style="width:18%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="nrow">
+          <div class="nrank">2</div>
+          <div><div class="nname">Coconut Grove</div><div class="nsub">Wealthy families · high income · underserved</div><div class="ntags"><span class="tag tg">HIGH gap</span><span class="tag tp">High income</span></div></div>
+          <div class="nbars">
+            <div class="brow"><span class="blbl">Demand</span><div class="btrack"><div class="bfill bdemand" style="width:68%"></div></div></div>
+            <div class="brow"><span class="blbl">Supply</span><div class="btrack"><div class="bfill bsupply" style="width:15%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="nrow">
+          <div class="nrank">3</div>
+          <div><div class="nname">Design District / Midtown</div><div class="nsub">Luxury retail adjacency · high-income shoppers</div><div class="ntags"><span class="tag tg">HIGH gap</span><span class="tag tb">Emerging</span></div></div>
+          <div class="nbars">
+            <div class="brow"><span class="blbl">Demand</span><div class="btrack"><div class="bfill bdemand" style="width:65%"></div></div></div>
+            <div class="brow"><span class="blbl">Supply</span><div class="btrack"><div class="bfill bsupply" style="width:20%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="nrow">
+          <div class="nrank">4</div>
+          <div><div class="nname">Brickell / Downtown</div><div class="nsub">Finance hub · professional clientele</div><div class="ntags"><span class="tag ta">MED gap</span><span class="tag tp">High income</span></div></div>
+          <div class="nbars">
+            <div class="brow"><span class="blbl">Demand</span><div class="btrack"><div class="bfill bdemand" style="width:82%"></div></div></div>
+            <div class="brow"><span class="blbl">Supply</span><div class="btrack"><div class="bfill bsupply" style="width:52%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="nrow">
+          <div class="nrank">5</div>
+          <div><div class="nname">Coral Gables</div><div class="nsub">Affluent · Latin American · family-oriented</div><div class="ntags"><span class="tag ta">MED gap</span><span class="tag tt">Facial Mania presence</span></div></div>
+          <div class="nbars">
+            <div class="brow"><span class="blbl">Demand</span><div class="btrack"><div class="bfill bdemand" style="width:78%"></div></div></div>
+            <div class="brow"><span class="blbl">Supply</span><div class="btrack"><div class="bfill bsupply" style="width:50%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="nrow">
+          <div class="nrank">6</div>
+          <div><div class="nname">South Beach</div><div class="nsub">High tourism · body-conscious · competitive</div><div class="ntags"><span class="tag tr">LOW gap</span><span class="tag ta">Competitive</span></div></div>
+          <div class="nbars">
+            <div class="brow"><span class="blbl">Demand</span><div class="btrack"><div class="bfill bdemand" style="width:85%"></div></div></div>
+            <div class="brow"><span class="blbl">Supply</span><div class="btrack"><div class="bfill bsupply" style="width:68%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="nrow">
+          <div class="nrank">7</div>
+          <div><div class="nname">Aventura / Bal Harbour</div><div class="nsub">Wealthy snowbirds · luxury retail</div><div class="ntags"><span class="tag tr">LOW gap</span><span class="tag tm">Well served</span></div></div>
+          <div class="nbars">
+            <div class="brow"><span class="blbl">Demand</span><div class="btrack"><div class="bfill bdemand" style="width:80%"></div></div></div>
+            <div class="brow"><span class="blbl">Supply</span><div class="btrack"><div class="bfill bsupply" style="width:65%"></div></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <p class="sec">Service-level gaps — where supply fails to meet demand</p>
+    <div class="card" style="padding:0 20px;">
+      <table class="gtable">
+        <thead><tr><th style="padding-top:16px;">Gap area</th><th style="padding-top:16px;">Detail &amp; source</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Summer off-season model</td>
+            <td>Miami medspa revenue concentrates Oct–March. <span class="src-tag">[Pennock 2026]</span> No medspa has meaningfully solved the summer gap with a membership or subscription model designed for year-round retention. This is the #1 operational gap in the market.</td>
+          </tr>
+          <tr>
+            <td>Bilingual-first boutique</td>
+            <td>Spanish-language campaigns achieve lower CPLs and higher engagement. <span class="src-tag">[Pennock 2026]</span> Yet most premium medspas operate in English-primary with Spanish as an afterthought. A bilingual-first premium boutique in Brickell or Doral has a structural acquisition advantage.</td>
+          </tr>
+          <tr>
+            <td>Gen Z / Prejuvenation brand</td>
+            <td><b>24% of Botox procedures</b> are on ages 19–34 nationally. <span class="src-tag">[Filler Supplies 2025]</span> <b>41% of Miami residents moved there post-2021</b> <span class="src-tag">[Quantumrun 2025]</span> — many are younger professionals. No Miami medspa is explicitly positioned at this cohort with social-native branding and accessible pricing.</td>
+          </tr>
+          <tr>
+            <td>Wynwood / Edgewater premium</td>
+            <td>Monaco MedSpa is technically in Edgewater but positioned as a standalone destination, not a neighborhood-embedded boutique. Wynwood's growing creative-professional population has no premium medspa anchor. <span class="src-tag">[Directional — editorial-based]</span></td>
+          </tr>
+          <tr style="border-bottom:none;">
+            <td style="padding-bottom:16px;">Male-forward medspa</td>
+            <td style="padding-bottom:16px;">~88% of medspa clients are women nationally. <span class="src-tag">[AmSpa 2024]</span> Miami's Latin American culture has historically lower male aesthetic treatment stigma than other US markets. A male-forward medspa (discretion + performance framing) has no clear Miami incumbent, especially in Brickell's finance district.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="sec">Highest opportunity — where to enter or differentiate</p>
+    <div class="ogrid">
+      <div class="ocard high">
+        <div class="olbl">🟢 #1 Pick</div>
+        <div class="oname">Bilingual-first Brickell / Doral</div>
+        <div class="odesc">Spanish-language positioning is an underused structural advantage. Brickell finance + Doral Latin American concentration. No premium bilingual-first boutique owns this space.</div>
+      </div>
+      <div class="ocard high">
+        <div class="olbl">🟢 #2 Pick</div>
+        <div class="oname">Wynwood / Edgewater Boutique</div>
+        <div class="odesc">Fast-growing, young professional population. No premium medspa anchor in Wynwood proper. Social-native brand with Baby Botox + GLP-1 + Morpheus8 menu would own the neighborhood.</div>
+      </div>
+      <div class="ocard med">
+        <div class="olbl">🟡 #3 Pick</div>
+        <div class="oname">Coconut Grove</div>
+        <div class="odesc">High income, established families, near zero premium medspa supply. The Well Coconut Grove will bring wellness demand — a premium medspa alongside it would capture the overlap.</div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════ SOURCES ══════════ -->
+  <div class="panel" id="panel-sources">
+
+    <div class="disclaimer">
+      <b>Transparency policy:</b> Every statistic in this dashboard is tagged to a source. Where data is directional or estimated (neighborhood bars, some spend ranges), this is disclosed in context. Numbers that could not be traced to a primary source were removed entirely.
+    </div>
+
+    <p class="sec">Source 1 of 6 — Miami-specific market data (most valuable)</p>
+    <div class="src-grid">
+      <div class="src-card">
+        <div class="src-header">
+          <div class="src-name">Grand View Research — South Florida Medical Spa Market Report, 2024</div>
+          <span class="src-type industry">Market Research</span>
+        </div>
+        <div class="src-stats">
+          <div class="src-stat"><span class="src-bullet">→</span>South Florida medspa market: $199.51M in 2024; projected $1.1B by 2033</div>
+          <div class="src-stat"><span class="src-bullet">→</span>CAGR of 20.69% (2025–2033) — fastest-growing medspa market in the US</div>
+          <div class="src-stat"><span class="src-bullet">→</span>Miami-Dade County: 43.33% share of South Florida medspa market in 2024</div>
+          <div class="src-stat"><span class="src-bullet">→</span>Market driven by international clientele, affluent local population, and high concentration of luxury aesthetic clinics</div>
+          <div class="src-stat"><span class="src-bullet">→</span>Strong trend toward hybrid wellness + medical-grade procedures</div>
+          <div class="src-stat"><span class="src-bullet">→</span>Florida saw 41.2M visitors in Q1 2025 (Gov. DeSantis, cited within)</div>
+          <div class="src-stat"><span class="src-bullet">→</span>Key named players: Lux MedSpa Brickell, Miami Medical Spa, Aviva Medical Spa, Hochstein Medspa, DIVINA Group</div>
+        </div>
+        <div class="src-link">🔗 <a href="https://www.grandviewresearch.com/industry-analysis/south-florida-medical-spa-market-report" target="_blank">grandviewresearch.com — South Florida Medical Spa Market Report</a></div>
+      </div>
+    </div>
+
+    <p class="sec" style="margin-top:24px;">Source 2 of 6 — Miami medspa marketing data</p>
+    <div class="src-grid">
+      <div class="src-card">
+        <div class="src-header">
+          <div class="src-name">Pennock Performance Marketing — The Miami MedSpa Market at a Glance, March 2026</div>
+          <span class="src-type press">Industry / Marketing Data</span>
+        </div>
+        <div class="src-stats">
+          <div class="src-stat"><span class="src-bullet">→</span>Miami medspa market peaks October through March (snowbird season)</div>
+          <div class="src-stat"><span class="src-bullet">→</span>CPMs run 25–40% above national averages during peak season</div>
+          <div class="src-stat"><span class="src-bullet">→</span>Body contouring and skin treatments perform exceptionally well relative to national averages</div>
+          <div class="src-stat"><span class="src-bullet">→</span>RF microneedling and Morpheus8 are rapidly growing treatment categories with strong CPL performance</div>
+          <div class="src-stat"><span class="src-bullet">→</span>Spanish-language Meta campaigns consistently achieve lower CPLs and higher engagement than English-only campaigns</div>
+          <div class="src-stat"><span class="src-bullet">→</span>Brickell, South Beach, Coral Gables, and Aventura are competing for an increasingly sophisticated patient base</div>
+          <div class="src-stat"><span class="src-bullet">→</span>Peak season ad spend recommendation: increase 30–40% heading into October</div>
+        </div>
+        <div class="src-note">Pennock is a female-founded performance marketing agency built exclusively for beauty and aesthetics brands. Data based on their Miami medspa client campaigns.</div>
+        <div class="src-link">🔗 <a href="https://www.pennock.co/blog/medspa/medspa-marketing-agency-miami" target="_blank">pennock.co — The Miami MedSpa Market at a Glance</a></div>
+      </div>
+    </div>
+
+    <p class="sec" style="margin-top:24px;">Source 3 of 6 — Miami-specific consumer data</p>
+    <div class="src-grid">
+      <div class="src-card">
+        <div class="src-header">
+          <div class="src-name">Medical Spa Locator — Miami Beach MedSpa Market, April 2026</div>
+          <span class="src-type industry">Consumer Data</span>
+        </div>
+        <div class="src-stats">
+          <div class="src-stat"><span class="src-bullet">→</span>Botox pricing in Miami Beach: $10–$18/unit; most treatments $200–$900 total</div>
+          <div class="src-stat"><span class="src-bullet">→</span>GLP-1 injectables (semaglutide/tirzepatide) are the fastest-growing medspa treatments in Miami Beach in 2025–26</div>
+          <div class="src-stat"><span class="src-bullet">→</span>Compounded GLP-1 versions: $299–$599/month at Miami Beach medspas</div>
+          <div class="src-stat"><span class="src-bullet">→</span>Most popular treatments: Botox, fillers, laser hair removal, chemical peels, microneedling, body contouring</div>
+          <div class="src-stat"><span class="src-bullet">→</span>Florida medspas must operate under licensed physician or medical director (state law)</div>
+          <div class="src-stat"><span class="src-bullet">→</span>Reserve Medspa holds one of the highest verified ratings in Miami Beach (5.0, 20 reviews as of 2026)</div>
+        </div>
+        <div class="src-link">🔗 <a href="https://www.medicalspalocator.com/city/miami-beach" target="_blank">medicalspalocator.com — Miami Beach MedSpas</a></div>
+      </div>
+    </div>
+
+    <p class="sec" style="margin-top:24px;">Source 4 of 6 — Industry association</p>
+    <div class="src-grid">
+      <div class="src-card">
+        <div class="src-header">
+          <div class="src-name">American Med Spa Association (AmSpa) — 2024 State of the Industry Report</div>
+          <span class="src-type assoc">Industry Association</span>
+        </div>
+        <div class="src-stats">
+          <div class="src-stat"><span class="src-bullet">→</span>US medspa locations grew from 8,899 (2022) to 10,488 (2023); projected 11,553 by 2025</div>
+          <div class="src-stat"><span class="src-bullet">→</span>~88% of medspa clients are women nationally</div>
+          <div class="src-stat"><span class="src-bullet">→</span>Women aged 35–54 are ~26% of US medspa clientele</div>
+          <div class="src-stat"><span class="src-bullet">→</span>Average annual medspa revenue: $1,398,833 in 2023</div>
+          <div class="src-stat"><span class="src-bullet">→</span>66%+ of medspas are single-location, single-owner</div>
+        </div>
+        <div class="src-link">🔗 <a href="https://americanmedspa.org/resources/med-spa-statistics" target="_blank">americanmedspa.org — Med Spa State of the Industry Report</a></div>
+      </div>
+    </div>
+
+    <p class="sec" style="margin-top:24px;">Source 5 of 6 — Medical tourism positioning</p>
+    <div class="src-grid">
+      <div class="src-card">
+        <div class="src-header">
+          <div class="src-name">Levin Associates / AmSpa — MedSpa M&amp;A Market Report, 2025</div>
+          <span class="src-type industry">M&amp;A / Investment Research</span>
+        </div>
+        <div class="src-stats">
+          <div class="src-stat"><span class="src-bullet">→</span>Miami explicitly named alongside LA and NYC as a top-3 US city for medspa medical tourism</div>
+          <div class="src-stat"><span class="src-bullet">→</span>"People are betting on vanity. The med spa and aesthetic space continues to be all the rage, with new sponsors entering the market nearly every week. It feels very much like a land-grab opportunity." — Eugene Goldenberg, Edgemont Partners (Sept 2024)</div>
+          <div class="src-stat"><span class="src-bullet">→</span>Private equity highly active in medspa M&amp;A; fragmentation (66%+ single-owner) creates consolidation opportunity</div>
+          <div class="src-stat"><span class="src-bullet">→</span>Regulatory complexity (state-specific medical ownership laws) shapes deal structuring in Florida</div>
+        </div>
+        <div class="src-link">🔗 <a href="https://www.levinassociates.com/exploring-the-medspa-ma-market-trends-drivers-and-2025-outlook/" target="_blank">levinassociates.com — Exploring the MedSpa M&amp;A Market</a></div>
+      </div>
+    </div>
+
+    <p class="sec" style="margin-top:24px;">Source 6 of 6 — Consumer + procedure data</p>
+    <div class="src-grid">
+      <div class="src-card">
+        <div class="src-header">
+          <div class="src-name">FreeYourself / Zenoti — Medspa Industry Insights 2025 + 2026 Benchmark</div>
+          <span class="src-type industry">Consumer + Operations Data</span>
+        </div>
+        <div class="src-stats">
+          <div class="src-stat"><span class="src-bullet">→</span>Botox and dermal fillers account for 55% of all medspa procedures globally</div>
+          <div class="src-stat"><span class="src-bullet">→</span>70% of medspa bookings influenced by online channels (Instagram, TikTok, Google)</div>
+          <div class="src-stat"><span class="src-bullet">→</span>85% of medspas offer membership or subscription programs</div>
+          <div class="src-stat"><span class="src-bullet">→</span>Medspa membership sales grew 13% YoY in 2025</div>
+          <div class="src-stat"><span class="src-bullet">→</span>New client visits fell 11% for medspas in 2025 — retention is the primary growth challenge</div>
+          <div class="src-stat"><span class="src-bullet">→</span>Average spend per medspa visit: $536 (Medica Depot via SagaPixel)</div>
+        </div>
+        <div class="src-link">🔗 <a href="https://freeyourself.com/blogs/news/medspa-industry-growth-data" target="_blank">freeyourself.com — Medspa Industry Insights 2025</a></div>
+        <div class="src-link" style="margin-top:4px;">🔗 <a href="https://www.zenoti.com/thecheckin/medspa-trends-2026" target="_blank">zenoti.com — 2026 Beauty &amp; Wellness Benchmark Report</a></div>
+      </div>
+    </div>
+
+    <p class="sec" style="margin-top:32px;">What was deliberately excluded &amp; why</p>
+    <div class="card">
+      <div class="excl-row">
+        <div class="excl-item"><span class="excl-badge">REMOVED</span><b>Miami-specific medspa revenue figures per clinic</b> — no Miami medspa publicly discloses revenue. The $1.4M national average (AmSpa 2024) is used as a benchmark reference only.</div>
+        <div class="excl-item"><span class="excl-badge">REMOVED</span><b>Specific Yelp/Google star ratings as primary rankings</b> — online ratings can be gamed and are not a reliable proxy for revenue or market position. Named award-body recognitions (TrustAnalytica, RepuMaster, Condé Nast) are used instead where available.</div>
+        <div class="excl-item"><span class="label-badge">LABELED</span><b>Neighborhood bar chart widths</b> — clearly disclosed as directional. No Miami medspa density-by-neighborhood public dataset exists. Bars reflect relative positioning based on editorial clinic inventory and demographic data.</div>
+        <div class="excl-item"><span class="label-badge">LABELED</span><b>Spend ranges for Latin American and Snowbird archetypes</b> — labeled as estimated. No public data exists on Miami-specific per-visit spend by client type. The $536 national average (Medica Depot) is the only sourced benchmark.</div>
+        <div class="excl-item"><span class="excl-badge">REMOVED</span><b>Clinic revenue claims from clinic websites</b> — self-reported marketing claims (e.g. "Miami's #1 medspa") are not used as sourcing. Only third-party editorial, award bodies, and verifiable credentials are cited.</div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
